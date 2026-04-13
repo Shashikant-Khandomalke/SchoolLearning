@@ -80,26 +80,27 @@ export default function StudentTopic() {
       >
         <div className="prose prose-sm max-w-none text-foreground">
           {explanation.split("\n").map((line, i) => {
+            const fmt = (text: string) => text
+              .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
+              .replace(/\*(.*?)\*/g, '<em>$1</em>');
+
             if (line.startsWith("###")) {
-              return <h3 key={i} className="mt-4 mb-2 font-display text-base font-semibold">{line.replace("### ", "")}</h3>;
+              return <h3 key={i} className="mt-4 mb-2 font-display text-base font-semibold" dangerouslySetInnerHTML={{ __html: fmt(line.replace("### ", "")) }} />;
             }
             if (line.startsWith(">")) {
-              return <blockquote key={i} className="my-2 border-l-2 border-secondary pl-3 font-mono text-sm">{line.replace("> ", "")}</blockquote>;
+              return <blockquote key={i} className="my-2 border-l-2 border-secondary pl-3 font-mono text-sm" dangerouslySetInnerHTML={{ __html: fmt(line.replace("> ", "")) }} />;
             }
             if (line.startsWith("- ")) {
-              return <li key={i} className="ml-4 text-sm">{line.replace("- ", "")}</li>;
+              return <li key={i} className="ml-4 text-sm" dangerouslySetInnerHTML={{ __html: fmt(line.replace("- ", "")) }} />;
+            }
+            if (line.match(/^\d+\.\s/)) {
+              return <li key={i} className="ml-4 text-sm list-decimal" dangerouslySetInnerHTML={{ __html: fmt(line.replace(/^\d+\.\s/, "")) }} />;
             }
             if (line.startsWith("📚")) {
-              return <p key={i} className="mt-3 rounded-md bg-secondary/10 px-3 py-2 text-xs text-secondary">{line}</p>;
+              return <p key={i} className="mt-3 rounded-md bg-secondary/10 px-3 py-2 text-xs text-secondary" dangerouslySetInnerHTML={{ __html: fmt(line) }} />;
             }
             if (line.trim() === "") return <br key={i} />;
-            return (
-              <p key={i} className="text-sm leading-relaxed" dangerouslySetInnerHTML={{
-                __html: line
-                  .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
-                  .replace(/\*(.*?)\*/g, '<em>$1</em>')
-              }} />
-            );
+            return <p key={i} className="text-sm leading-relaxed" dangerouslySetInnerHTML={{ __html: fmt(line) }} />;
           })}
         </div>
 
