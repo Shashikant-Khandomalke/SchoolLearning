@@ -51,7 +51,7 @@ export default function AppLayout({ children, role }: AppLayoutProps) {
             <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-primary">
               <BookOpen className="h-5 w-5 text-primary-foreground" />
             </div>
-            <span className="font-display text-lg font-bold text-foreground">CBSE AI</span>
+            <span className="font-display text-lg font-bold text-foreground">Har School GPT</span>
           </Link>
 
           {/* Desktop nav */}
