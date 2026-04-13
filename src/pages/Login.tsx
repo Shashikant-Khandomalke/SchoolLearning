@@ -58,10 +58,10 @@ export default function Login() {
             <BookOpen className="h-7 w-7 text-secondary-foreground" />
           </div>
           <h1 className="font-display text-3xl font-bold text-primary-foreground">
-            CBSE AI Engine
+            Har School GPT
           </h1>
           <p className="mt-2 text-center text-sm text-primary-foreground/60">
-            Intelligent learning powered by NCERT curriculum
+            Learn Unlimited — Your AI-powered NCERT companion
           </p>
         </div>
 
