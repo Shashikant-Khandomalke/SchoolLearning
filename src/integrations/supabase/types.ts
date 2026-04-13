@@ -14,13 +14,156 @@ export type Database = {
   }
   public: {
     Tables: {
-      [_ in never]: never
+      chapters: {
+        Row: {
+          chapter_number: number
+          created_at: string
+          id: string
+          page_end: number | null
+          page_start: number | null
+          textbook_id: string
+          title: string
+        }
+        Insert: {
+          chapter_number: number
+          created_at?: string
+          id?: string
+          page_end?: number | null
+          page_start?: number | null
+          textbook_id: string
+          title: string
+        }
+        Update: {
+          chapter_number?: number
+          created_at?: string
+          id?: string
+          page_end?: number | null
+          page_start?: number | null
+          textbook_id?: string
+          title?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "chapters_textbook_id_fkey"
+            columns: ["textbook_id"]
+            isOneToOne: false
+            referencedRelation: "textbooks"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      content_chunks: {
+        Row: {
+          chapter_id: string | null
+          chapter_title: string | null
+          chunk_index: number
+          class_number: number
+          content: string
+          created_at: string
+          id: string
+          metadata: Json | null
+          page_number: number | null
+          section_title: string | null
+          subject: string
+          textbook_id: string
+          topic: string | null
+        }
+        Insert: {
+          chapter_id?: string | null
+          chapter_title?: string | null
+          chunk_index?: number
+          class_number: number
+          content: string
+          created_at?: string
+          id?: string
+          metadata?: Json | null
+          page_number?: number | null
+          section_title?: string | null
+          subject: string
+          textbook_id: string
+          topic?: string | null
+        }
+        Update: {
+          chapter_id?: string | null
+          chapter_title?: string | null
+          chunk_index?: number
+          class_number?: number
+          content?: string
+          created_at?: string
+          id?: string
+          metadata?: Json | null
+          page_number?: number | null
+          section_title?: string | null
+          subject?: string
+          textbook_id?: string
+          topic?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "content_chunks_chapter_id_fkey"
+            columns: ["chapter_id"]
+            isOneToOne: false
+            referencedRelation: "chapters"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "content_chunks_textbook_id_fkey"
+            columns: ["textbook_id"]
+            isOneToOne: false
+            referencedRelation: "textbooks"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      textbooks: {
+        Row: {
+          class_number: number
+          created_at: string
+          error_message: string | null
+          id: string
+          ingestion_status: string
+          language: string
+          source_url: string | null
+          subject: string
+          title: string
+          total_pages: number | null
+          updated_at: string
+        }
+        Insert: {
+          class_number: number
+          created_at?: string
+          error_message?: string | null
+          id?: string
+          ingestion_status?: string
+          language?: string
+          source_url?: string | null
+          subject: string
+          title: string
+          total_pages?: number | null
+          updated_at?: string
+        }
+        Update: {
+          class_number?: number
+          created_at?: string
+          error_message?: string | null
+          id?: string
+          ingestion_status?: string
+          language?: string
+          source_url?: string | null
+          subject?: string
+          title?: string
+          total_pages?: number | null
+          updated_at?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
     }
     Functions: {
-      [_ in never]: never
+      show_limit: { Args: never; Returns: number }
+      show_trgm: { Args: { "": string }; Returns: string[] }
     }
     Enums: {
       [_ in never]: never
