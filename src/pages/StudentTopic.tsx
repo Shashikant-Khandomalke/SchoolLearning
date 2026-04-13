@@ -1,20 +1,42 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useSearchParams, useNavigate } from "react-router-dom";
 import { motion } from "framer-motion";
-import { ArrowLeft, BookOpen, MessageCircle, Sparkles, ThumbsUp, ThumbsDown, Copy } from "lucide-react";
+import { ArrowLeft, BookOpen, MessageCircle, Sparkles, ThumbsUp, ThumbsDown, Copy, Database } from "lucide-react";
 import AppLayout from "@/components/AppLayout";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { mockExplanation } from "@/data/mockData";
+import { supabase } from "@/integrations/supabase/client";
 
 export default function StudentTopic() {
   const [params] = useSearchParams();
   const navigate = useNavigate();
   const topic = decodeURIComponent(params.get("topic") || "Topic");
+  const subject = params.get("subject") || "";
   const [mode, setMode] = useState<"simple" | "detailed">("simple");
   const [followUp, setFollowUp] = useState("");
   const [followUps, setFollowUps] = useState<{ q: string; a: string }[]>([]);
   const [loading, setLoading] = useState(false);
+  const [dbContent, setDbContent] = useState<string | null>(null);
+  const [contentSource, setContentSource] = useState<"mock" | "database">("mock");
+
+  // Try to fetch real content from database
+  useEffect(() => {
+    const fetchContent = async () => {
+      const { data, error } = await supabase
+        .from("content_chunks")
+        .select("content, chapter_title, section_title, topic")
+        .or(`topic.ilike.%${topic}%,content.ilike.%${topic}%`)
+        .limit(5);
+
+      if (!error && data && data.length > 0) {
+        const combined = data.map((c) => c.content).join("\n\n");
+        setDbContent(combined);
+        setContentSource("database");
+      }
+    };
+    fetchContent();
+  }, [topic]);
 
   const handleFollowUp = () => {
     if (!followUp.trim()) return;
@@ -33,7 +55,11 @@ export default function StudentTopic() {
     }, 1200);
   };
 
-  const explanation = mode === "simple" ? mockExplanation.simple : mockExplanation.detailed;
+  const explanation = dbContent
+    ? dbContent
+    : mode === "simple"
+    ? mockExplanation.simple
+    : mockExplanation.detailed;
 
   return (
     <AppLayout role="student">
@@ -49,35 +75,27 @@ export default function StudentTopic() {
         <p className="mt-1 text-sm text-muted-foreground">
           NCERT Mathematics · Class 10 · Chapter 1: Real Numbers
         </p>
+        {contentSource === "database" && (
+          <span className="mt-1 inline-flex items-center gap-1 rounded-full bg-green-100 px-2 py-0.5 text-[10px] font-semibold text-green-700">
+            <Database className="h-3 w-3" /> From ingested content
+          </span>
+        )}
       </div>
 
-      {/* Mode toggle */}
-      <div className="mb-4 flex gap-2">
-        <Button
-          variant={mode === "simple" ? "default" : "outline"}
-          size="sm"
-          onClick={() => setMode("simple")}
-        >
-          <Sparkles className="mr-1.5 h-3.5 w-3.5" />
-          Simple
-        </Button>
-        <Button
-          variant={mode === "detailed" ? "default" : "outline"}
-          size="sm"
-          onClick={() => setMode("detailed")}
-        >
-          <BookOpen className="mr-1.5 h-3.5 w-3.5" />
-          Detailed
-        </Button>
-      </div>
+      {/* Mode toggle - only show when using mock data */}
+      {!dbContent && (
+        <div className="mb-4 flex gap-2">
+          <Button variant={mode === "simple" ? "default" : "outline"} size="sm" onClick={() => setMode("simple")}>
+            <Sparkles className="mr-1.5 h-3.5 w-3.5" /> Simple
+          </Button>
+          <Button variant={mode === "detailed" ? "default" : "outline"} size="sm" onClick={() => setMode("detailed")}>
+            <BookOpen className="mr-1.5 h-3.5 w-3.5" /> Detailed
+          </Button>
+        </div>
+      )}
 
       {/* Explanation */}
-      <motion.div
-        key={mode}
-        initial={{ opacity: 0, y: 8 }}
-        animate={{ opacity: 1, y: 0 }}
-        className="glass-card mb-6 p-5"
-      >
+      <motion.div key={mode} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} className="glass-card mb-6 p-5">
         <div className="prose prose-sm max-w-none text-foreground">
           {explanation.split("\n").map((line, i) => {
             const fmt = (text: string) => text
@@ -119,16 +137,9 @@ export default function StudentTopic() {
 
       {/* Follow-ups */}
       {followUps.map((fu, i) => (
-        <motion.div
-          key={i}
-          initial={{ opacity: 0, y: 8 }}
-          animate={{ opacity: 1, y: 0 }}
-          className="mb-4"
-        >
+        <motion.div key={i} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} className="mb-4">
           <div className="mb-2 flex justify-end">
-            <div className="rounded-xl bg-primary px-4 py-2 text-sm text-primary-foreground">
-              {fu.q}
-            </div>
+            <div className="rounded-xl bg-primary px-4 py-2 text-sm text-primary-foreground">{fu.q}</div>
           </div>
           <div className="glass-card p-4">
             <div className="text-sm leading-relaxed text-foreground" dangerouslySetInnerHTML={{
