@@ -8,6 +8,7 @@ import StudentDashboard from "./pages/StudentDashboard";
 import StudentTopic from "./pages/StudentTopic";
 import TeacherDashboard from "./pages/TeacherDashboard";
 import AdminDashboard from "./pages/AdminDashboard";
+import AdminContent from "./pages/AdminContent";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -26,6 +27,7 @@ const App = () => (
           <Route path="/teacher" element={<TeacherDashboard />} />
           <Route path="/teacher/quiz" element={<TeacherDashboard />} />
           <Route path="/admin" element={<AdminDashboard />} />
+          <Route path="/admin/content" element={<AdminContent />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
       </BrowserRouter>

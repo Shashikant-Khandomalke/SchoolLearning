@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
-import { BookOpen, LayoutDashboard, GraduationCap, Users, LogOut, Menu, X, ChevronDown } from "lucide-react";
+import { BookOpen, LayoutDashboard, GraduationCap, Users, LogOut, Menu, X, ChevronDown, FilePlus } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 interface AppLayoutProps {
@@ -31,6 +31,7 @@ const roleConfig = {
     icon: LayoutDashboard,
     navItems: [
       { path: "/admin", label: "Analytics", icon: LayoutDashboard },
+      { path: "/admin/content", label: "Content Management", icon: FilePlus },
     ],
   },
 };
