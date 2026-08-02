@@ -6,13 +6,13 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 
 const roles = [
-  {
-    id: "student" as const,
-    label: "Student",
-    description: "Explore topics, get explanations, and learn at your pace",
-    icon: GraduationCap,
-    path: "/student",
-  },
+  // {
+  //   id: "student" as const,
+  //   label: "Student",
+  //   description: "Explore topics, get explanations, and learn at your pace",
+  //   icon: GraduationCap,
+  //   path: "/student",
+  // },
   {
     id: "teacher" as const,
     label: "Teacher",

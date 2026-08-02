@@ -7,9 +7,9 @@ export const subjects: Record<number, { id: string; name: string; icon: string; 
 
 for (let i = 9; i <= 12; i++) {
   subjects[i] = [
-    { id: "financial", name: "Financial", icon: "💰", chapters: 4 },
-    { id: "mental", name: "Mental Support", icon: "🧠", chapters: 4 },
-    { id: "ai", name: "AI Features", icon: "🤖", chapters: 4 },
+    { id: "financial", name: "Finance", icon: "💰", chapters: 4 },
+    { id: "mental", name: "Mental Wellness", icon: "🧠", chapters: 4 },
+    { id: "ai", name: "AI Code", icon: "🤖", chapters: 4 },
   ];
 }
 
