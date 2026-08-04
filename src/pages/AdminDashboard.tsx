@@ -91,7 +91,7 @@ export default function AdminDashboard() {
               <XAxis dataKey="day" tick={{ fontSize: 12 }} axisLine={false} tickLine={false} />
               <YAxis tick={{ fontSize: 12 }} axisLine={false} tickLine={false} />
               <Tooltip 
-                cursor={{fill: "rgba(59,130,246,0.08)", stroke:"#3B82F6", strokeWidth: 1.5, }} 
+                cursor={{fill: "rgba(59,130,246,0.08)", stroke:"#059669", strokeWidth: 1.5, }} 
                 contentStyle={{ 
                   background: "white", 
                   border: "1px solid hsl(var(--border))", 
@@ -102,9 +102,9 @@ export default function AdminDashboard() {
 
               <defs>
                 <linearGradient id="barGradient" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0%" stopColor="#3B82F6"/>
-                  <stop offset="50%" stopColor="#60A5FA"/>
-                  <stop offset="100%" stopColor="#93C5FD"/>
+                  <stop offset="0%" stopColor="#059669"/>
+                  {/* <stop offset="50%" stopColor="#60A5FA"/> */}
+                  <stop offset="100%" stopColor="#10B981"/>
                 </linearGradient>
               </defs>
 
@@ -113,7 +113,7 @@ export default function AdminDashboard() {
           </ResponsiveContainer>
         </div>
 
-        <div className="glass-card p-5">
+        <div className="glass-card p-5 hover:shadow-xl">
 
           <div className="mb-5">
             <h3 className="font-display text-lg font-semibold text-foreground">
